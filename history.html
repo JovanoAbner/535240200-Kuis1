@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Histori Pembelian - Amanin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1 class="logo">Amanin</h1>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="history.html">Histori</a>
+    <a href="#" onclick="logout();return false;">Logout</a>
+  </nav>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</header>
+
+<main class="form-container">
+  <h2>Histori Pembelian</h2>
+  <div id="history-list">
+    <!-- histori akan ditampilkan oleh script.js -->
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2025 Amanin.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof loadHistory === 'function') {
+      loadHistory();
+    }
+  });
+</script>
+</body>
+</html>

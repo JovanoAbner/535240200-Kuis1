@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Amanin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">Amanin</h1>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="history.html">Histori</a>
+      <a href="#" onclick="logout();return false;">Logout</a>
+    </nav>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <main class="checkout-container">
+    <div class="checkout-header">
+      <h1>Checkout</h1>
+      <p>Konfirmasi pembelian dan pilih metode pembayaran</p>
+    </div>
+
+    <div id="checkout-area">
+      <div class="order-summary">
+        <h2>Ringkasan Pesanan</h2>
+        <div class="order-item">
+          <div class="item-info">
+            <h3 id="checkout-item">Loading...</h3>
+            <p id="checkout-type">Loading...</p>
+          </div>
+          <div class="item-price">
+            <span id="checkout-price">Rp 0</span>
+          </div>
+        </div>
+        
+        <div class="total-section">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotal">Rp 0</span>
+          </div>
+          <div class="total-row">
+            <span>Biaya Admin</span>
+            <span>Rp 5.000</span>
+          </div>
+          <div class="total-row final-total">
+            <span><strong>Total</strong></span>
+            <span id="final-total"><strong>Rp 5.000</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-section">
+        <h2>Metode Pembayaran</h2>
+        <form class="payment-form" onsubmit="handlePayment(event)">
+          <div class="payment-methods">
+            <label class="payment-option">
+              <input type="radio" name="method" value="Transfer Bank" required>
+              <div class="option-content">
+                <div class="option-icon">🏦</div>
+                <div class="option-details">
+                  <span class="option-name">Transfer Bank</span>
+                  <span class="option-desc">BCA, Mandiri, BNI, BRI</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="method" value="E-Wallet" required>
+              <div class="option-content">
+                <div class="option-icon">📱</div>
+                <div class="option-details">
+                  <span class="option-name">E-Wallet</span>
+                  <span class="option-desc">GoPay, OVO, DANA, LinkAja</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="method" value="Virtual Account" required>
+              <div class="option-content">
+                <div class="option-icon">🏧</div>
+                <div class="option-details">
+                  <span class="option-name">Virtual Account</span>
+                  <span class="option-desc">BCA VA, Mandiri VA, BNI VA</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="method" value="Kartu Kredit" required>
+              <div class="option-content">
+                <div class="option-icon">💳</div>
+                <div class="option-details">
+                  <span class="option-name">Kartu Kredit</span>
+                  <span class="option-desc">Visa, Mastercard, JCB</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <div class="terms-section">
+            <label class="checkbox-label">
+              <input type="checkbox" required>
+              <span>Saya menyetujui <a href="#" target="_blank">Syarat dan Ketentuan</a> serta <a href="#" target="_blank">Kebijakan Privasi</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="pay-btn">Bayar Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Amanin. Amanin Hidupmu.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Update total calculation
+    function updateTotal() {
+      const priceElement = document.getElementById('checkout-price');
+      if (priceElement) {
+        const priceText = priceElement.textContent.replace(/[^\d]/g, '');
+        const price = parseInt(priceText) || 0;
+        const adminFee = 5000;
+        const total = price + adminFee;
+        
+        document.getElementById('subtotal').textContent = 'Rp ' + price.toLocaleString('id-ID');
+        document.getElementById('final-total').innerHTML = '<strong>Rp ' + total.toLocaleString('id-ID') + '</strong>';
+      }
+    }
+
+    // Override loadCheckout to include total calculation
+    window.addEventListener('DOMContentLoaded', function() {
+      if (document.getElementById("checkout-area")) {
+        loadCheckout();
+        setTimeout(updateTotal, 100); // Small delay to ensure content is loaded
+      }
+    });
+  </script>
+</body>
+</html>

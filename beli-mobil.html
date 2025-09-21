@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beli Asuransi Mobil - Amanin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">Amanin</h1>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="history.html">Histori</a>
+      <a href="#" onclick="logout();return false;">Logout</a>
+    </nav>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <main class="purchase-container">
+    <div class="purchase-header">
+      <h1>Pembelian Asuransi Mobil</h1>
+      <p>Lengkapi data kendaraan untuk perlindungan optimal</p>
+    </div>
+
+    <form class="purchase-form" onsubmit="handleCarPurchase(event)">
+      <div class="form-section">
+        <h2>Informasi Kendaraan</h2>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="merk">Merk Mobil </label>
+            <input type="text" id="merk" name="merk" required placeholder="Contoh: Toyota">
+          </div>
+          <div class="form-group">
+            <label for="jenis">Jenis Mobil </label>
+            <input type="text" id="jenis" name="jenis" required placeholder="Contoh: Avanza">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tahun">Tahun Pembuatan </label>
+            <input type="number" id="tahun" name="tahun" required min="1980" max="2025" placeholder="2020">
+          </div>
+          <div class="form-group">
+            <label for="harga">Harga Mobil (Rp) </label>
+            <input type="text" id="harga" name="harga" required placeholder="200,000,000" oninput="formatCurrency(this)">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="plat">Nomor Plat </label>
+          <input type="text" id="plat" name="plat" required placeholder="B 1234 XYZ">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mesin">Nomor Mesin </label>
+            <input type="text" id="mesin" name="mesin" required placeholder="Nomor mesin kendaraan">
+          </div>
+          <div class="form-group">
+            <label for="rangka">Nomor Rangka </label>
+            <input type="text" id="rangka" name="rangka" required placeholder="Nomor rangka kendaraan">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pemilik">Nama Pemilik </label>
+          <input type="text" id="pemilik" name="pemilik" required placeholder="Nama sesuai STNK">
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Upload Foto Kendaraan</h2>
+        <p class="upload-note">Upload 6 foto kendaraan berikut:</p>
+        
+        <div class="upload-grid">
+          <div class="upload-item">
+            <label for="foto-depan">Tampak Depan </label>
+            <input type="file" id="foto-depan" name="foto-depan" accept="image/*" required>
+          </div>
+          <div class="upload-item">
+            <label for="foto-belakang">Tampak Belakang </label>
+            <input type="file" id="foto-belakang" name="foto-belakang" accept="image/*" required>
+          </div>
+          <div class="upload-item">
+            <label for="foto-kiri">Tampak Kiri </label>
+            <input type="file" id="foto-kiri" name="foto-kiri" accept="image/*" required>
+          </div>
+          <div class="upload-item">
+            <label for="foto-kanan">Tampak Kanan </label>
+            <input type="file" id="foto-kanan" name="foto-kanan" accept="image/*" required>
+          </div>
+          <div class="upload-item">
+            <label for="foto-dashboard">Dashboard </label>
+            <input type="file" id="foto-dashboard" name="foto-dashboard" accept="image/*" required>
+          </div>
+          <div class="upload-item">
+            <label for="foto-mesin">Ruang Mesin </label>
+            <input type="file" id="foto-mesin" name="foto-mesin" accept="image/*" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="premium-preview" id="premium-preview" style="display: none;">
+        <h3>Estimasi Premi</h3>
+        <div class="premium-amount" id="premium-amount">Rp 0</div>
+        <p class="premium-note">Premi tahunan berdasarkan tahun dan harga kendaraan</p>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" onclick="calculateCarPremium()">Hitung Premi</button>
+        <button type="submit" class="btn-primary">Lanjut ke Pembayaran</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Amanin. Amanin Hidupmu.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function formatCurrency(input) {
+      let value = input.value.replace(/[^\d]/g, '');
+      if (value) {
+        input.value = Number(value).toLocaleString('id-ID');
+      }
+    }
+
+    function calculateCarPremium() {
+      const form = document.querySelector('.purchase-form');
+      const tahun = form.tahun.value;
+      const harga = form.harga.value.replace(/[,\sRp]/g, '');
+    
+      if (!tahun || !harga) {
+        alert("Mohon isi tahun dan harga kendaraan terlebih dahulu");
+        return;
+      }
+      
+      const premium = calcCarPremium(tahun, harga);
+      document.getElementById("premium-amount").textContent = "Rp " + Math.round(premium).toLocaleString("id-ID");
+      document.getElementById("premium-preview").style.display = "block";
+    }
+  </script>
+</body>
+</html>
